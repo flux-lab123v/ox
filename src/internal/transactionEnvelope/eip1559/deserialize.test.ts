@@ -1,11 +1,4 @@
-import {
-  Hex,
-  Rlp,
-  Secp256k1,
-  TransactionEnvelope,
-  TransactionEnvelopeEip1559,
-  Value,
-} from 'ox'
+import { Hex, Rlp, Secp256k1, TransactionEnvelopeEip1559, Value } from 'ox'
 import { assertType, describe, expect, test } from 'vitest'
 import { accounts } from '../../../../test/constants/accounts.js'
 
@@ -81,7 +74,7 @@ test('data', () => {
 
 test('signature', () => {
   const signature = Secp256k1.sign({
-    payload: TransactionEnvelope.getSignPayload(transaction),
+    payload: TransactionEnvelopeEip1559.getSignPayload(transaction),
     privateKey: accounts[0].privateKey,
   })
   const serialized = TransactionEnvelopeEip1559.serialize(transaction, {
