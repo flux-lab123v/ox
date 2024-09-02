@@ -31,7 +31,7 @@ import type { TransactionEip4844, TransactionEip4844_Rpc } from './types.js'
  *   yParity: '0x0',
  *   chainId: '0x1',
  *   accessList: [],
- *   type: '0x2',
+ *   type: '0x3',
  * })
  * ```
  *

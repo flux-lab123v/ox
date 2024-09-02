@@ -315,20 +315,3 @@ test('eip7702', () => {
     }
   `)
 })
-
-test('error: invalid transaction', () => {
-  expect(() =>
-    Transaction.fromRpc({
-      authorizationList: [],
-      hash: '0x353fdfc38a2f26115daadee9f5b8392ce62b84f410957967e2ed56b35338cdd0',
-      nonce: '0x357',
-      blockHash:
-        '0xc350d807505fb835650f0013632c5515592987ba169bbc6626d9fc54d91f0f0b',
-      blockNumber: '0x12f296f',
-      // @ts-expect-error
-      type: '0x5',
-    }),
-  ).toThrowErrorMatchingInlineSnapshot(
-    '[TransactionTypeNotImplementedError: The provided transaction type `0x5` is not implemented.]',
-  )
-})

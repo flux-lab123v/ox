@@ -1,4 +1,9 @@
-import { Secp256k1, TransactionEnvelope, TransactionLegacy } from 'ox'
+import {
+  Secp256k1,
+  Transaction,
+  TransactionEnvelope,
+  TransactionLegacy,
+} from 'ox'
 import { expect, test } from 'vitest'
 import { anvilMainnet } from '../../../../test/anvil.js'
 import { accounts } from '../../../../test/constants/accounts.js'
@@ -206,8 +211,7 @@ test('behavior: tx replay', async () => {
       method: 'eth_getTransactionByHash',
       params: [hash],
     })
-    // TODO: replace w/ Transaction.fromRpc
-    .then(TransactionLegacy.fromRpc as any)
+    .then(Transaction.fromRpc as any)
 
   expect(transaction).toMatchInlineSnapshot(`
     {

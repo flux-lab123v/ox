@@ -27,7 +27,7 @@ import type { TransactionLegacy, TransactionLegacy_Rpc } from './types.js'
  *   s: '0x50c2667ac4c771072746acfdcf1f1483336dcca8bd2df47cd83175dbe60f0540',
  *   v: '0x1b',
  *   chainId: '0x1',
- *   type: '0x2',
+ *   type: '0x0',
  * })
  * ```
  *
